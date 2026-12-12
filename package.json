@@ -1,0 +1,17 @@
+{
+  "name": "jitremote",
+  "description": "JITRemote: free remote help. The web page, the signalling function and the desktop app.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/remote-session-dev.mjs",
+    "test": "node --test tests/remote-session.test.mjs remote-app/test/input.test.js"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.4"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
