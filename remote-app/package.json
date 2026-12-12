@@ -1,0 +1,78 @@
+{
+  "name": "jesusintech-remote",
+  "productName": "JITRemote",
+  "version": "1.1.0",
+  "description": "Free remote desktop app by JesusInTech: share your screen and let someone you trust control your mouse and keyboard.",
+  "author": "JesusInTech",
+  "license": "MIT",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "start:local": "JIT_REMOTE_URL=http://127.0.0.1:8899/remotesession/ JIT_REMOTE_DRY_RUN=1 electron .",
+    "test": "node --test test/input.test.js",
+    "dist:win": "electron-builder --win --x64",
+    "dist:mac": "electron-builder --mac dmg --arm64"
+  },
+  "dependencies": {
+    "@nut-tree-fork/nut-js": "4.2.6"
+  },
+  "devDependencies": {
+    "electron": "44.5.1",
+    "electron-builder": "26.15.3"
+  },
+  "build": {
+    "appId": "com.jesusintech.remote",
+    "productName": "JITRemote",
+    "files": [
+      "main.js",
+      "preload.js",
+      "input.js",
+      "keys.js",
+      "picker.html",
+      "picker.js",
+      "picker-preload.js",
+      "bar.html",
+      "bar.js",
+      "bar-preload.js",
+      "overlay.html",
+      "overlay.js",
+      "overlay-preload.js"
+    ],
+    "asarUnpack": [
+      "**/*.node"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "JITRemote-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "shortcutName": "JITRemote"
+    },
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.productivity",
+      "identity": null,
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "JITRemote uses your microphone for the built-in voice call during a remote desktop session."
+      }
+    },
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "onlyLoadAppFromAsar": true,
+      "resetAdHocDarwinSignature": true
+    }
+  }
+}

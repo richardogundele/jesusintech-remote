@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'">
+  <title>JITRemote marks</title>
+  <style>
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; pointer-events: none; -webkit-user-select: none; user-select: none; }
+    svg { position: fixed; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 0 2px rgba(0, 0, 0, .55)); }
+    path { fill: none; stroke: #ffb53e; stroke-width: 5px; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    #pointer { position: fixed; width: 30px; height: 30px; margin: -15px 0 0 -15px; box-sizing: border-box; border: 3px solid #ffb53e; border-radius: 50%; background: rgba(255, 181, 62, .3); box-shadow: 0 0 0 6px rgba(255, 181, 62, .2), 0 0 4px rgba(0, 0, 0, .5); }
+    #pointer.hidden { display: none; }
+  </style>
+  <script src="overlay.js" defer></script>
+</head>
+<body>
+  <svg id="marks" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <div id="pointer" class="hidden"></div>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'">
+  <title>JITRemote</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: transparent; }
+    body { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; -webkit-user-select: none; user-select: none; }
+    .bar { height: 100%; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 0 12px 0 18px; background: #101c32; color: #fff; border-radius: 14px; -webkit-app-region: drag; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: #35aee2; box-shadow: 0 0 0 4px #35aee233; flex: none; }
+    .text { flex: 1; min-width: 0; font-size: 13px; line-height: 1.3; }
+    .text strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .text small { color: #aebbd2; }
+    button { -webkit-app-region: no-drag; border: 0; border-radius: 10px; padding: 10px 14px; font: inherit; font-size: 13px; font-weight: 700; background: #26344f; color: #fff; cursor: pointer; }
+    /* Control is the state that needs attention, so it is the loud one. */
+    body[data-mode="control"] .dot { background: #ff6a4d; box-shadow: 0 0 0 4px #ff6a4d33; }
+    body[data-mode="control"] button { background: #ff6a4d; }
+  </style>
+  <script src="bar.js" defer></script>
+</head>
+<body>
+  <div class="bar"><span class="dot"></span><span class="text"><strong id="who"></strong><small id="hint"></small></span><button id="action" type="button"></button></div>
+</body>
+</html>

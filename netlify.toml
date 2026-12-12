@@ -1,0 +1,67 @@
+# Runs JITRemote as its own Netlify site: the page from public/ and the functions from netlify/functions/.
+[build]
+  publish = "public"
+[build.environment]
+  NODE_VERSION = "22"
+
+[[redirects]]
+  from = "/"
+  to = "/remote"
+  status = 302
+
+# The newest installers, published as releases of this repository. Point these at your own builds if you host your own.
+[[redirects]]
+  from = "/remote/download"
+  to = "https://github.com/richardogundele/jesusintech-remote/releases/latest/download/JITRemote-Setup.exe"
+  status = 302
+  force = true
+[[redirects]]
+  from = "/remotesession/download"
+  to = "https://github.com/richardogundele/jesusintech-remote/releases/latest/download/JITRemote-Setup.exe"
+  status = 302
+  force = true
+[[redirects]]
+  from = "/remote/download-mac"
+  to = "https://github.com/richardogundele/jesusintech-remote/releases/latest/download/JITRemote.dmg"
+  status = 302
+  force = true
+
+# /remote is the address people type; the installed app opens /remotesession/.
+[[redirects]]
+  from = "/remote"
+  to = "/remotesession/index.html"
+  status = 200
+[[redirects]]
+  from = "/remote/*"
+  to = "/remotesession/index.html"
+  status = 200
+[[redirects]]
+  from = "/favicon.ico"
+  to = "/images/mark.svg"
+  status = 301
+
+[[headers]]
+  for = "/remotesession/*"
+  [headers.values]
+    Cache-Control = "no-store"
+    Referrer-Policy = "no-referrer"
+    X-Robots-Tag = "noindex, follow"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
+[[headers]]
+  for = "/remote"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
+[[headers]]
+  for = "/remote/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
