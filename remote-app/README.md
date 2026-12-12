@@ -1,6 +1,6 @@
 # JITRemote
 
-The desktop app for [JITRemote](../docs/remotesession.md). It opens `jesusintech.com/remotesession/` in a locked-down window and adds two things the website can't do: it lets the helper control the sharer's mouse and keyboard, with the sharer's permission, and it shows the helper's pointer and drawings on the sharer's real screen. The helper still uses the website, on any computer.
+The desktop app for [JITRemote](../docs/remotesession.md). It opens `remote.jesusintech.com/remotesession/` in a locked-down window and adds two things the website can't do: it lets the helper control the sharer's mouse and keyboard, with the sharer's permission, and it shows the helper's pointer and drawings on the sharer's real screen. The helper still uses the website, on any computer.
 
 ## How control works
 
@@ -53,9 +53,11 @@ npm run dist:win --prefix remote-app   # Windows installer; run on Windows
 npm run dist:mac --prefix remote-app   # Apple Silicon disk image; run on a Mac
 ```
 
-The official installers are built from this source by the **Remote app** GitHub Actions workflow in the JesusInTech website repository, whenever `remote-app/` changes on `main`. It runs the tests, checks the input module is inside each package, and starts each packaged app once (`--smoke-test`) before anything is published.
+The installers are built from this source by the **Release the desktop app** GitHub Actions workflow in this repository, whenever `remote-app/` changes on `main`. It runs the tests, checks the input module is inside each package, and starts each packaged app once (`--smoke-test`) before anything is published. You can also run it by hand from the Actions tab.
 
-Those builds are published as a release in the public repository `richardogundele/jesusintech-remote`. The files always have the same names, so `jesusintech.com/remote/download` and `/remote/download-mac` always point to the newest ones. Publishing uses the `REMOTE_DOWNLOADS_TOKEN` secret, a fine-grained token that can only write to that repository. Without a working token, the build still runs and the files are only kept as run artifacts. To ship a new version, raise `version` in `package.json`.
+The builds are published as a release of this repository, using the workflow's own permission and no stored token. The files always have the same names, so `/remote/download` and `/remote/download-mac` on the page always point to the newest ones. To ship a new version, raise `version` in `package.json`.
+
+Apps up to 1.1.0 open `jesusintech.com/remotesession/`, which passes through to the same service.
 
 ## Known limits
 

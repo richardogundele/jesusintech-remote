@@ -7,7 +7,7 @@ const path = require('node:path');
 const { createInjector, createLimiter, inside, toDip, validateMark } = require('./input');
 
 // The page this app trusts. To run your own copy of the service, change this address and build the app.
-const officialUrl = 'https://jesusintech.com/remotesession/';
+const officialUrl = 'https://remote.jesusintech.com/remotesession/';
 // Overrides are for development only. An installed app always opens the official page, always uses the real
 // screen picker and always sends real input, whatever its environment says.
 const development = !app.isPackaged;

@@ -1,9 +1,9 @@
 # JITRemote
 
-Free public attended remote desktop app by JesusInTech, served at `https://jesusintech.com/remote` (and `/remotesession/` for the installed Electron app):
+Free public attended remote desktop app by JesusInTech, served at `https://remote.jesusintech.com/remote` (and `/remotesession/` for the installed Electron app). Installed apps up to 1.1.0 open `https://jesusintech.com/remotesession/`, which passes through to the same service:
 
 1. The person sharing their screen types their name, agrees to the terms of use, clicks **Generate 12-digit code**, and shares the one-time code. The code works once and expires after five minutes.
-2. Anyone helping opens `https://jesusintech.com/remote` in any browser, enters their name and the 12-digit code under **Connect to a screen**, and clicks **Connect to screen**. No account or access key is required.
+2. Anyone helping opens `https://remote.jesusintech.com/remote` in any browser, enters their name and the 12-digit code under **Connect to a screen**, and clicks **Connect to screen**. No account or access key is required.
 3. Once connected, the sharer sees the helper's name, taps **Allow**, and picks their screen. That single tap is the consent.
 4. The helper can view, talk over the built-in two-way WebRTC voice call, point, draw, and — when the sharer uses the free desktop app — control the sharer's mouse and keyboard. Either side can end the session; sessions also expire automatically after `REMOTE_SESSION_MINUTES` (default two hours).
 
@@ -40,6 +40,7 @@ Optional Netlify environment variables for Functions:
 
 ## Local verification
 
+- `npm test` — everything below.
 - `node --test tests/remote-session.test.mjs` — signalling, public code+name join, single-use races, terms sync, and session expiry.
 - `npm test --prefix remote-app` — desktop input validation, screen coordinate mapping, key mapping, protected windows, and rate limiting.
-- `npm run build` — full site production build (only in the jesusintech.com website repository, where the page is deployed from).
+- `npm run dev` — the page and the function at `http://127.0.0.1:8899/remote`, with an in-memory store.

@@ -57,7 +57,7 @@ npm test
 1. **Deploy the service.** Fork this repository and deploy it to Netlify. `netlify.toml` serves `public/` and the functions, which keep session records in Netlify Blobs.
 2. **Add a relay (optional).** Without one, two computers that cannot reach each other directly will fail to connect. Set `CLOUDFLARE_TURN_KEY_ID` and `CLOUDFLARE_TURN_API_TOKEN` from your own Cloudflare Realtime TURN key, or put any other TURN service in `REMOTE_SESSION_ICE_SERVERS`. Relayed traffic is billed to your account, so decide who may use your copy. Details are in [docs/remotesession.md](docs/remotesession.md).
 3. **Make the page yours.** Replace the terms of use, contact address, branding and download links in `public/remotesession/index.html`, and the download redirects in `netlify.toml`.
-4. **Build your app.** Change `officialUrl` in `remote-app/main.js` to your address, give the app your own `appId` and name in `remote-app/package.json`, then run `npm run dist:win` or `npm run dist:mac` in `remote-app/`. The **Build the desktop app** workflow does the same in GitHub Actions and keeps the installers as run artifacts.
+4. **Build your app.** Change `officialUrl` in `remote-app/main.js` to your address, give the app your own `appId` and name in `remote-app/package.json`, then run `npm run dist:win` or `npm run dist:mac` in `remote-app/`. The **Release the desktop app** workflow does the same in GitHub Actions and publishes the installers as a release of your fork.
 
 The app only ever talks to the one address it was built for. The installers under Releases are built for JesusInTech's own copy and will not connect to yours.
 

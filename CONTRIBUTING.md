@@ -27,4 +27,4 @@ npm test
 
 ## How changes land
 
-This repository mirrors the JITRemote folders of the JesusInTech website repository, which is where the live page is deployed from. A maintainer applies accepted pull requests there and they come back here with the next sync, so your commit may be re-created rather than merged as it is. You keep the credit.
+This repository is the home of JITRemote. When a pull request is merged into `main`, JesusInTech's own copy of the page and the function deploys from it, and a change under `remote-app/` also builds and publishes new installers. Because a merge goes straight to people using the service, expect a careful review.

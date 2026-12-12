@@ -26,7 +26,7 @@ const memoryStore = () => {
     async delete(key) { values.delete(key); },
   };
 };
-const url = 'https://jesusintech.com/api/remote-session';
+const url = 'https://remote.jesusintech.com/api/remote-session';
 const request = (action, body, token) => new Request(action === 'poll' ? `${url}?id=${body.id}&role=${body.role}` : url, {
   method: action === 'poll' ? 'GET' : 'POST',
   headers: { ...(token ? { Authorization: `Bearer ${token}` } : {}), ...(action === 'poll' ? {} : { 'Content-Type': 'application/json' }) },
