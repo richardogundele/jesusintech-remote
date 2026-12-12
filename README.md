@@ -1,17 +1,8 @@
 # JITRemote
 
-Free, open-source remote help by [JesusInTech](https://jesusintech.com). One person shares their screen with a one-time code; someone they trust joins from any browser to see it, talk, point, draw and, with the desktop app, control the mouse and keyboard.
+Open-source remote help that you host yourself. One person shares their screen with a one-time code; someone they trust joins from any browser to see it, talk, point, draw and, with the desktop app, control the mouse and keyboard.
 
-Use it at **[jesusintech.com/remote](https://jesusintech.com/remote)**. No account, no payment.
-
-## Download the desktop app
-
-The person being helped needs the app only if the helper should control their computer or draw on their real screen. The helper always uses the website.
-
-- [Windows 10/11](https://github.com/richardogundele/jesusintech-remote/releases/latest/download/JITRemote-Setup.exe)
-- [macOS, Apple Silicon](https://github.com/richardogundele/jesusintech-remote/releases/latest/download/JITRemote.dmg)
-
-The installers are not code-signed yet, so Windows and macOS show a warning the first time you open them.
+This repository is the code. To use JITRemote, deploy your own copy: it runs on your own Netlify site and, if you want a relay, your own Cloudflare account. The steps are under [Host your own](#host-your-own).
 
 ## How it works
 
@@ -21,6 +12,8 @@ The installers are not code-signed yet, so Windows and macOS show a warning the 
 4. Screen, voice, pointer, drawings and input travel directly between the two computers over WebRTC. The server only introduces them and records nothing.
 
 The sharer can stop control at any moment with the **Stop control** bar or **Ctrl+Alt+Esc**, and only they can turn it back on.
+
+The person being helped needs the desktop app only if the helper should control their computer or draw on their real screen. The helper always uses the web page.
 
 ## What is in this repository
 
@@ -61,10 +54,12 @@ npm test
 
 ## Host your own
 
-1. Deploy this repository to Netlify. `netlify.toml` serves `public/` and the functions, which keep session records in Netlify Blobs.
-2. Optionally set a relay so connections work across strict networks: `CLOUDFLARE_TURN_KEY_ID` and `CLOUDFLARE_TURN_API_TOKEN`, or `REMOTE_SESSION_ICE_SERVERS`. Details are in [docs/remotesession.md](docs/remotesession.md).
-3. Point the app at your address by changing `officialUrl` in `remote-app/main.js`, give it your own `appId` and name in `remote-app/package.json`, and build it with `npm run dist:win` or `npm run dist:mac` in `remote-app/`.
-4. Replace the terms of use, contact address and download links in `public/remotesession/index.html` with your own.
+1. **Deploy the service.** Fork this repository and deploy it to Netlify. `netlify.toml` serves `public/` and the functions, which keep session records in Netlify Blobs.
+2. **Add a relay (optional).** Without one, two computers that cannot reach each other directly will fail to connect. Set `CLOUDFLARE_TURN_KEY_ID` and `CLOUDFLARE_TURN_API_TOKEN` from your own Cloudflare Realtime TURN key, or put any other TURN service in `REMOTE_SESSION_ICE_SERVERS`. Relayed traffic is billed to your account, so decide who may use your copy. Details are in [docs/remotesession.md](docs/remotesession.md).
+3. **Make the page yours.** Replace the terms of use, contact address, branding and download links in `public/remotesession/index.html`, and the download redirects in `netlify.toml`.
+4. **Build your app.** Change `officialUrl` in `remote-app/main.js` to your address, give the app your own `appId` and name in `remote-app/package.json`, then run `npm run dist:win` or `npm run dist:mac` in `remote-app/`. The **Build the desktop app** workflow does the same in GitHub Actions and keeps the installers as run artifacts.
+
+The app only ever talks to the one address it was built for. The installers under Releases are built for JesusInTech's own copy and will not connect to yours.
 
 ## Security
 
