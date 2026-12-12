@@ -1,0 +1,124 @@
+# Builds the JITRemote desktop app for Windows and macOS and publishes both as one release of this repository.
+# The download links on the page point at the newest release, so the file names never change.
+# Runs when remote-app/ changes on main, or by hand from the Actions tab.
+name: Release the desktop app
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - remote-app/**
+      - .github/workflows/release.yml
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: remote-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: remote-app/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - name: Check the input module loads inside Electron
+        shell: pwsh
+        run: |
+          $env:ELECTRON_RUN_AS_NODE = '1'
+          npx electron -e "const nut = require('@nut-tree-fork/nut-js'); if (typeof nut.mouse.setPosition !== 'function') process.exit(1); console.log('nut-js ready')"
+      - name: Build the installer
+        run: npx electron-builder --win --x64 --publish never
+      - name: Check the Windows input module is inside the package
+        shell: pwsh
+        run: |
+          $native = Get-ChildItem -Recurse -Filter *.node 'dist/win-unpacked/resources/app.asar.unpacked/node_modules/@nut-tree-fork/libnut-win32'
+          if (-not $native) { Write-Error 'libnut-win32 native module missing from the package'; exit 1 }
+      - name: Check the packaged app starts
+        shell: pwsh
+        timeout-minutes: 3
+        run: |
+          $run = Start-Process -FilePath 'dist/win-unpacked/JITRemote.exe' -ArgumentList '--smoke-test' -Wait -PassThru
+          if ($run.ExitCode -ne 0) { Write-Error "The packaged app exited with code $($run.ExitCode)"; exit 1 }
+      - name: Give the installer a fixed name
+        shell: pwsh
+        run: |
+          $built = Get-ChildItem dist/JITRemote-Setup-*.exe | Select-Object -First 1
+          if (-not $built) { Write-Error 'No installer found in dist'; exit 1 }
+          Copy-Item $built.FullName dist/JITRemote-Setup.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: remote-app/dist/JITRemote-Setup.exe
+          if-no-files-found: error
+
+  mac:
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: remote-app
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+    outputs:
+      version: ${{ steps.ver.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: remote-app/package-lock.json
+      - run: npm ci
+      - run: npm test
+      # Unsigned Apple Silicon build. Covers Macs from 2020 on; people still clear Gatekeeper and grant permissions.
+      - name: Build the app (Apple Silicon, unsigned)
+        run: npx electron-builder --mac dmg --arm64 --publish never
+      - name: Check the macOS input module is inside the package
+        run: |
+          found=$(find dist -path '*@nut-tree-fork/libnut-darwin*' -name '*.node' 2>/dev/null | head -1)
+          if [ -z "$found" ]; then echo "libnut-darwin native module missing"; exit 1; fi
+          echo "found: $found"
+      - name: Check the packaged app starts
+        timeout-minutes: 3
+        run: dist/mac-arm64/JITRemote.app/Contents/MacOS/JITRemote --smoke-test
+      - name: Give the dmg a fixed name
+        run: cp "$(ls dist/*.dmg | head -1)" dist/JITRemote.dmg
+      - id: ver
+        run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac
+          path: remote-app/dist/JITRemote.dmg
+          if-no-files-found: error
+
+  publish:
+    needs: [windows, mac]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Publish Windows + macOS as a release of this repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.mac.outputs.version }}
+        run: |
+          tag="v$VERSION-build.${{ github.run_number }}"
+          gh release create "$tag" \
+            artifacts/windows/JITRemote-Setup.exe \
+            artifacts/mac/JITRemote.dmg \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "JITRemote $VERSION (build ${{ github.run_number }})" \
+            --notes "JITRemote $VERSION. Windows: JITRemote-Setup.exe. Mac (Apple Silicon): JITRemote.dmg." \
+            --latest
