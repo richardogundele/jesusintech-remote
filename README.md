@@ -65,16 +65,6 @@ The app only ever talks to the one address it was built for. The installers unde
 
 Read [remote-app/SECURITY.md](remote-app/SECURITY.md) for what protects the person sharing and what the design does not protect against. Report security problems privately, as [SECURITY.md](SECURITY.md) describes.
 
-## Code signing policy
-
-JITRemote is applying for free code signing from the SignPath Foundation. Until that is approved, the installers under Releases are not signed. Once it is, the Windows installer will carry this credit:
-
-Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
-
-- Only the Windows installer built by the **Release the desktop app** workflow in this repository, from the source on `main`, is signed. Nothing built anywhere else is.
-- Committers and reviewers: [Richard Ogundele](https://github.com/richardogundele). Every change from anyone else arrives as a pull request and is reviewed before it is merged.
-- Approvers: [Richard Ogundele](https://github.com/richardogundele). Each release is approved by hand before it is signed.
-
 ## Privacy
 
 This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.
